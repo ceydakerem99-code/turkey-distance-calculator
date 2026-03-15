@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türkiye Mesafe Hesaplayıcı</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="loader">
+        <div class="ll">TÜRKİYE HARİTA</div>
+        <div style="font-size:.59rem;color:var(--muted);letter-spacing:.22em">ŞEHİRLER ARASI MESAFE &amp; OTOBÜS SÜRESİ
+        </div>
+        <div class="lbw">
+            <div class="lb"></div>
+        </div>
+        <div class="ls" id="ls">D3 + Gerçek Türkiye Haritası yükleniyor…</div>
+    </div>
+    <header>
+        <div>
+            <div class="logo">🗺 Türkiye Mesafe</div>
+            <div class="logo-sub">Karayolu km · Araç &amp; Otobüs · AI Destekli</div>
+        </div>
+        <div class="hchips">
+            <div class="chip">81 <b>şehir</b></div>
+            <div class="chip" id="hst">Bir şehir seçin</div>
+            <button class="rbtn" onclick="resetAll()">↺ Sıfırla</button>
+        </div>
+    </header>
+    <div class="main">
+        <div class="side">
+            <div class="side-top">
+                <div class="stitle">📍 Mesafe &amp; Süre</div>
+                <div class="ssub">Kilitsiz: iki şehre tıkla · Kilitli: sabit şehirden ölç</div>
+            </div>
+            <div class="rcard" id="rcard">
+                <div class="rph">
+                    <div class="rph-icon">🗺</div>
+                    <div class="rph-txt">İki şehre tıklayın.<br>Ya da kilitleyin ve ikinci şehri seçin.</div>
+                </div>
+            </div>
+            <div style="padding:0 11px 8px">
+                <button class="route-btn" id="routebtn" onclick="toggleRouteMode()">
+                    <span>📍</span><span id="routebtn-txt">Rota Planlayıcı</span>
+                </button>
+                <div class="route-panel" id="routepanel">
+                    <div id="route-stops"></div>
+                    <div class="route-hint" id="route-hint">Haritadan şehirlere tıklayarak rota oluşturun</div>
+                    <div id="route-total" style="display:none"></div>
+                    <button onclick="clearRoute()"
+                        style="width:100%;margin-top:6px;padding:5px;border-radius:6px;border:1px solid #fca5a5;background:transparent;color:#dc2626;font-family:'Outfit',sans-serif;font-size:.65rem;cursor:pointer">✕
+                        Rotayı Temizle</button>
+                </div>
+            </div>
+            <div class="lkwrap"><button class="lkbtn" id="lkbtn" disabled onclick="toggleLock()"><span
+                        id="lki">🔓</span><span id="lkt">Şehri Kilitle</span></button></div>
+            <div class="lhdr">Şehir Listesi</div>
+            <div class="clist" id="clist"></div>
+        </div>
+        <div class="mapw" id="mapw">
+            <svg id="map-svg"></svg>
+            <div class="tt" id="tt">
+                <div class="ttc" id="ttc"></div>
+                <div class="ttr" id="ttd"></div>
+                <div class="ttr" id="ttt"></div>
+                <div class="ttr bus" id="ttb"></div>
+            </div>
+            <div class="inst" id="inst">Harita yükleniyor…</div>
+        </div>
+    </div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
